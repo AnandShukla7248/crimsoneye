@@ -1,3 +1,4 @@
+
 package com.crimsoneye.wallpaper.service
 
 import android.content.res.Configuration
@@ -5,16 +6,16 @@ import android.service.wallpaper.WallpaperService
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
- * Genuine Android Live Wallpaper service registered in AndroidManifest.xml.
- * Tracks active engines and broadcasts live Android Dark/Light system theme changes
- * immediately without requiring an app or wallpaper restart.
+ * Genuine Android Live Wallpaper service.
+ * Tracks active engines and handles system theme changes.
  */
 class CrimsonEyeWallpaperService : WallpaperService() {
 
     private val activeEngines = CopyOnWriteArraySet<CrimsonEyeWallpaperEngine>()
 
     fun isSystemNightMode(config: Configuration = resources.configuration): Boolean {
-        return (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        return (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
     }
 
     internal fun registerEngine(engine: CrimsonEyeWallpaperEngine) {
@@ -34,6 +35,13 @@ class CrimsonEyeWallpaperService : WallpaperService() {
     }
 
     override fun onCreateEngine(): Engine {
-        return CrimsonEyeWallpaperEngine(this)
+        return CrimsonEyeWallpaperEngine()
+    }
+
+    inner class CrimsonEyeWallpaperEngine : Engine() {
+
+        // Move the complete contents of your old
+        // CrimsonEyeWallpaperEngine class body here,
+        // including its GLRenderThread class.
     }
 }
