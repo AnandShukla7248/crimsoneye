@@ -7,7 +7,6 @@ import android.opengl.EGLContext
 import android.opengl.EGLDisplay
 import android.opengl.EGLSurface
 import android.os.SystemClock
-import android.service.wallpaper.WallpaperService
 import android.util.Log
 import android.view.MotionEvent
 import android.view.SurfaceHolder
@@ -26,7 +25,7 @@ import com.crimsoneye.wallpaper.settings.WallpaperSettings
  */
 class CrimsonEyeWallpaperEngine(
     private val service: CrimsonEyeWallpaperService
-) : service.Engine() {
+) {
 
     private val settingsRepo = SettingsRepository(service)
     private val touchController = TouchController()
@@ -46,15 +45,12 @@ class CrimsonEyeWallpaperEngine(
         }
     }
 
-    override fun onCreate(surfaceHolder: SurfaceHolder) {
-        super.onCreate(surfaceHolder)
-        setTouchEventsEnabled(true)
+    fun onCreate() {
         service.registerEngine(this)
         settingsRepo.registerListener(prefsListener)
     }
 
-    override fun onSurfaceCreated(holder: SurfaceHolder) {
-        super.onSurfaceCreated(holder)
+    fun onSurfaceCreated(holder: SurfaceHolder) {
         val initial = settingsRepo.load()
         val thread = GLRenderThread(
             service = service,
@@ -69,13 +65,11 @@ class CrimsonEyeWallpaperEngine(
         thread.start()
     }
 
-    override fun onSurfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        super.onSurfaceChanged(holder, format, width, height)
+    fun onSurfaceChanged(width: Int, height: Int) {
         renderThread?.onSurfaceResized(width, height)
     }
 
-    override fun onVisibilityChanged(visible: Boolean) {
-        super.onVisibilityChanged(visible)
+    fun onVisibilityChanged(visible: Boolean) {
         isEngineVisible = visible
         if (visible) {
             val s = settingsRepo.load()
@@ -96,26 +90,23 @@ class CrimsonEyeWallpaperEngine(
         renderThread?.updateSystemNightMode(isNightMode)
     }
 
-    override fun onTouchEvent(event: MotionEvent) {
-        super.onTouchEvent(event)
+    fun onTouchEvent(event: MotionEvent) {
         touchController.onTouchEvent(event)
     }
 
-    override fun onSurfaceDestroyed(holder: SurfaceHolder) {
-        super.onSurfaceDestroyed(holder)
+    fun onSurfaceDestroyed() {
         sensorController.stop()
         renderThread?.requestStopAndJoin()
         renderThread = null
     }
 
-    override fun onDestroy() {
+    fun onDestroy() {
         isEngineVisible = false
         sensorController.stop()
         service.unregisterEngine(this)
         settingsRepo.unregisterListener(prefsListener)
         renderThread?.requestStopAndJoin()
         renderThread = null
-        super.onDestroy()
     }
 
     private class GLRenderThread(
