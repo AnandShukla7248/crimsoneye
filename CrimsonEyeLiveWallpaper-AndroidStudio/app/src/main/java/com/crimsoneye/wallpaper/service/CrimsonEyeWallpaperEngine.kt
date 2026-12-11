@@ -26,7 +26,7 @@ import com.crimsoneye.wallpaper.settings.WallpaperSettings
  */
 class CrimsonEyeWallpaperEngine(
     private val service: CrimsonEyeWallpaperService
-) : WallpaperService.Engine() {
+) : service.Engine() {
 
     private val settingsRepo = SettingsRepository(service)
     private val touchController = TouchController()
