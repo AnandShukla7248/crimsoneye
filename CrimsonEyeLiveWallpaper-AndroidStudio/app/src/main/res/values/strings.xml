@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Crimson Eye</string>
+    <string name="wallpaper_description">Anatomically realistic OpenGL ES 3.0 interactive live wallpaper with system theme support, five procedural iris colours, real finger tracking, and natural blinking.</string>
+    <string name="set_wallpaper">Set as Live Wallpaper</string>
+    <string name="open_settings">Settings</string>
+    <string name="settings_title">Wallpaper Settings</string>
+    <string name="preview_hint">Drag to track · Tap to snap gaze · Double-tap flash · Hold 2s zoom</string>
+
+    <!-- Display / System Theme & Clock -->
+    <string name="section_display">Display</string>
+    <string name="system_theme_title">System Theme</string>
+    <string name="theme_follow_system">Follow System</string>
+    <string name="theme_always_dark">Always Dark</string>
+    <string name="theme_always_light">Always Light</string>
+    <string name="show_clock_overlay">Middle-Upper Time &amp; Date</string>
+    <string name="show_clock_overlay_desc">Centered live clock and date in the upper-middle area of the wallpaper</string>
+
+    <!-- Iris Colour -->
+    <string name="section_iris_colour">Iris Colour</string>
+    <string name="iris_crimson">Crimson Red</string>
+    <string name="iris_icy_blue">Icy Blue</string>
+    <string name="iris_purple">Purple</string>
+    <string name="iris_emerald">Emerald Green</string>
+    <string name="iris_silver_grey">Silver Grey</string>
+    <string name="selected_indicator">Selected</string>
+
+    <!-- Phone Sensors (Gyroscope & Proximity) -->
+    <string name="section_sensors">Phone Sensors (Gyro &amp; Proximity)</string>
+    <string name="gyro_parallax">Gyroscope Tilt Parallax</string>
+    <string name="gyro_parallax_desc">Subtle 3D eyeball shift as you tilt your phone; yields to finger touch</string>
+    <string name="gyro_sensitivity">Gyroscope Sensitivity</string>
+    <string name="proximity_reaction">Proximity Wide-Eyed Reaction</string>
+    <string name="proximity_reaction_desc">Wide-eyed stare, dilated pupil, and subtle zoom when something nears the phone</string>
+
+    <!-- Automation -->
+    <string name="section_automation">Automation</string>
+    <string name="auto_iris_colour">Auto Iris Colour</string>
+    <string name="auto_iris_colour_desc">Smoothly rotates through all five iris colours every 10 minutes without interrupting eye animation</string>
+
+    <!-- Existing Animation & Performance -->
+    <string name="section_existing_settings">Animation &amp; Performance</string>
+    <string name="enable_animation">Enable Animation</string>
+    <string name="touch_sensitivity">Touch Sensitivity</string>
+    <string name="animation_speed">Animation Speed</string>
+    <string name="eye_glow">Eye Glow Intensity</string>
+    <string name="glitch_intensity">Glitch Intensity</string>
+    <string name="auto_blinking">Automatic Blinking</string>
+    <string name="idle_horror_cycle">Idle Horror Cycle</string>
+    <string name="battery_saving">Battery-Saving Mode</string>
+    <string name="battery_saving_desc">Reduces resolution scale, simplifies bloom, and caps frame rate at 30 FPS</string>
+    <string name="target_fps">Frame Rate Target</string>
+    <string name="fps_30">30 FPS</string>
+    <string name="fps_60">60 FPS</string>
+    <string name="reset_settings">Reset to Defaults</string>
+    <string name="settings_reset_toast">Settings restored to defaults</string>
+    <string name="wallpaper_unsupported_toast">Live wallpapers are not supported on this device</string>
+</resources>

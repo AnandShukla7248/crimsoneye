@@ -1,0 +1,3 @@
+-keep class com.crimsoneye.wallpaper.service.CrimsonEyeWallpaperService { *; }
+-keep class com.crimsoneye.wallpaper.ui.MainActivity { *; }
+-keep class com.crimsoneye.wallpaper.ui.SettingsActivity { *; }
